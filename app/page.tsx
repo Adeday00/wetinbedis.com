@@ -4,39 +4,57 @@ import GameDemo from "@/components/GameDemo";
 import ModeExplorer from "@/components/ModeExplorer";
 import FAQ from "@/components/FAQ";
 import TrackedAppStoreLink from "@/components/TrackedAppStoreLink";
-import AndroidBetaDialog from "@/components/AndroidBetaDialog";
+import { AndroidAccessButton, AndroidAccessProvider } from "@/components/AndroidBetaDialog";
 import CardShowcase from "@/components/CardShowcase";
 
 export default function Home() {
   return (
+    <AndroidAccessProvider>
     <main>
       <section className="hero" aria-labelledby="home-title">
-        <figure className="hero-media">
-          <video
-            className="hero-footage"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/app-screens/home-current.png"
-            aria-label="Friends playing Wetin Be Dis together"
-          >
-            <source src="/reactions/dodo-party-gameplay.mp4" type="video/mp4" />
-          </video>
-          <figcaption>One phone. Everybody shouting.</figcaption>
-        </figure>
+        <div className="hero-inner">
+          <p className="detty-banner">
+            <strong>Detty December</strong>
+            <span>82 new cards — songs, slang, owambe, IJGB — free in the app until January 2.</span>
+          </p>
 
-        <div className="hero-copy">
-          <span className="section-kicker">THE NAIJA PARTY GAME</span>
-          <h1 id="home-title"><span>WETIN</span><span>BE DIS?</span></h1>
-          <h2>Your people know the gist.<br />Can they explain it?</h2>
-          <p>Give clues. Dodge the words underneath. Get your people to guess before the timer runs out.</p>
-          <div className="hero-actions">
-            <TrackedAppStoreLink className="primary-cta">Download on the App Store <ArrowRight size={18} weight="bold" /></TrackedAppStoreLink>
-            <Link className="secondary-cta" href="#play">See how it plays <Play size={17} weight="fill" /></Link>
+          <div className="hero-lockup">
+            <h1 id="home-title"><span className="line-wetin">WETIN </span><span className="line-bedis">BE DIS?</span></h1>
+            <figure className="hero-phone">
+              <div className="phone-bezel">
+                <div className="phone-screen">
+                  <video
+                    className="hero-footage"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    poster="/app-screens/home-current.png"
+                    aria-label="Friends playing Wetin Be Dis together"
+                  >
+                    <source src="/reactions/dodo-party-gameplay.mp4" type="video/mp4" />
+                  </video>
+                </div>
+              </div>
+              <figcaption>One phone. Everybody shouting.</figcaption>
+            </figure>
           </div>
-          <p className="hero-availability">Free to download · Android beta now open</p>
+
+          <div className="hero-copy">
+            <span className="section-kicker">THE NEW NAIJA PARTY GAME</span>
+            <h2>Your people know the gist.<br />Can they explain it?</h2>
+            <p>Give clues, dodge the forbidden words, and see who actually knows the gist.</p>
+            <div className="hero-actions">
+              <TrackedAppStoreLink className="primary-cta">Free on iPhone <ArrowRight size={18} weight="bold" /></TrackedAppStoreLink>
+              <Link className="secondary-cta" href="#play">See how it plays <Play size={17} weight="fill" /></Link>
+            </div>
+            <p className="hero-availability">
+              <span>Free on iPhone</span>
+              <span className="availability-dot" aria-hidden="true">·</span>
+              <AndroidAccessButton className="availability-android">Android in early access (DM us your Gmail)</AndroidAccessButton>
+            </p>
+          </div>
         </div>
       </section>
 
@@ -86,12 +104,13 @@ export default function Home() {
         <img src="/brand/app-icon.png" alt="" loading="lazy" />
         <span className="section-kicker">GET YOUR PEOPLE TOGETHER</span>
         <h2 id="download-title">Your next game night<br />starts here.</h2>
-        <p>Download Wetin Be Dis on iPhone, or join the Android closed beta.</p>
+        <p>Free on iPhone. Android is in early testing — DM us your Gmail.</p>
         <div className="download-actions">
-          <TrackedAppStoreLink className="launch-cta">Download on the App Store <ArrowRight size={18} weight="bold" /></TrackedAppStoreLink>
-          <AndroidBetaDialog />
+          <TrackedAppStoreLink className="launch-cta">Free on iPhone <ArrowRight size={18} weight="bold" /></TrackedAppStoreLink>
+          <AndroidAccessButton className="beta-cta">Android early access <ArrowRight size={18} weight="bold" aria-hidden="true" /></AndroidAccessButton>
         </div>
       </section>
     </main>
+    </AndroidAccessProvider>
   );
 }
