@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import { AndroidBetaProvider } from "@/components/AndroidBetaDialog";
 import SiteHeader, { Brand } from "@/components/SiteHeader";
 import TrackedAppStoreLink from "@/components/TrackedAppStoreLink";
 
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <head>
+        <meta name="apple-itunes-app" content="app-id=6755572248" />
         <script
           id="openai-ads-pixel"
           dangerouslySetInnerHTML={{
@@ -37,14 +39,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body>
-        <SiteHeader />
-        {children}
-        <footer>
-          <div className="footer-brand"><Brand /><p>Your people already know the gist.</p></div>
-          <div className="footer-links"><strong>Play</strong><TrackedAppStoreLink>Download on the App Store</TrackedAppStoreLink><Link href="/#play">Try a round</Link><Link href="/#modes">Ways to play</Link><Link href="/#full-gist">Full Gist</Link></div>
-          <div className="footer-links"><strong>Help</strong><Link href="/support/">Support</Link><Link href="/privacy/">Privacy</Link><Link href="/rules/challenge/">Challenge rules</Link><Link href="/rules/weekly-league/">Weekly League rules</Link><a href="mailto:support@wetinbedis.com">Contact</a></div>
-          <div className="footer-bottom"><span>© 2026 David Adekanbi</span><span>Made with gist, from Naija to everywhere.</span></div>
-        </footer>
+        <AndroidBetaProvider>
+          <SiteHeader />
+          {children}
+          <footer>
+            <div className="footer-brand"><Brand /><p>Your people already know the gist.</p></div>
+            <div className="footer-links"><strong>Play</strong><TrackedAppStoreLink>Download on the App Store</TrackedAppStoreLink><Link href="/#play">Try a round</Link><Link href="/#modes">Ways to play</Link><Link href="/#full-gist">Full Gist</Link></div>
+            <div className="footer-links"><strong>Help</strong><Link href="/support/">Support</Link><Link href="/privacy/">Privacy</Link><Link href="/rules/challenge/">Challenge rules</Link><Link href="/rules/weekly-league/">Weekly League rules</Link><a href="mailto:support@wetinbedis.com">Contact</a></div>
+            <div className="footer-bottom"><span>© 2026 David Adekanbi</span><span>Made with gist, from Naija to everywhere.</span></div>
+          </footer>
+        </AndroidBetaProvider>
       </body>
     </html>
   );
