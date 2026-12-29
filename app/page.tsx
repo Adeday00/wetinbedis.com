@@ -4,7 +4,7 @@ import GameDemo from "@/components/GameDemo";
 import ModeExplorer from "@/components/ModeExplorer";
 import FAQ from "@/components/FAQ";
 import TrackedAppStoreLink from "@/components/TrackedAppStoreLink";
-import AndroidBetaDialog from "@/components/AndroidBetaDialog";
+import PlayStoreLink from "@/components/PlayStoreLink";
 import CardShowcase from "@/components/CardShowcase";
 
 export default function Home() {
@@ -34,9 +34,10 @@ export default function Home() {
           <p>Give clues. Dodge the words underneath. Get your people to guess before the timer runs out.</p>
           <div className="hero-actions">
             <TrackedAppStoreLink className="primary-cta">Download on the App Store <ArrowRight size={18} weight="bold" /></TrackedAppStoreLink>
+            <PlayStoreLink className="secondary-cta">Get it on Google Play <ArrowRight size={18} weight="bold" /></PlayStoreLink>
             <Link className="secondary-cta" href="#play">See how it plays <Play size={17} weight="fill" /></Link>
           </div>
-          <p className="hero-availability">Free to download · Android beta now open</p>
+          <p className="hero-availability">Free on iPhone and Android</p>
         </div>
       </section>
 
@@ -86,10 +87,10 @@ export default function Home() {
         <img src="/brand/app-icon.png" alt="" loading="lazy" />
         <span className="section-kicker">GET YOUR PEOPLE TOGETHER</span>
         <h2 id="download-title">Your next game night<br />starts here.</h2>
-        <p>Download Wetin Be Dis on iPhone, or join the Android closed beta.</p>
+        <p>Download Wetin Be Dis on iPhone and Android.</p>
         <div className="download-actions">
           <TrackedAppStoreLink className="launch-cta">Download on the App Store <ArrowRight size={18} weight="bold" /></TrackedAppStoreLink>
-          <AndroidBetaDialog />
+          <PlayStoreLink className="launch-cta">Get it on Google Play <ArrowRight size={18} weight="bold" /></PlayStoreLink>
         </div>
       </section>
     </main>

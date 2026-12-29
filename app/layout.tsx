@@ -3,6 +3,7 @@ import Link from "next/link";
 import "./globals.css";
 import SiteHeader, { Brand } from "@/components/SiteHeader";
 import TrackedAppStoreLink from "@/components/TrackedAppStoreLink";
+import PlayStoreLink from "@/components/PlayStoreLink";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://wetinbedis.com"),
@@ -41,7 +42,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         <footer>
           <div className="footer-brand"><Brand /><p>Your people already know the gist.</p></div>
-          <div className="footer-links"><strong>Play</strong><TrackedAppStoreLink>Download on the App Store</TrackedAppStoreLink><Link href="/#play">Try a round</Link><Link href="/#modes">Ways to play</Link><Link href="/#full-gist">Full Gist</Link></div>
+          <div className="footer-links"><strong>Play</strong><TrackedAppStoreLink>Download on the App Store</TrackedAppStoreLink><PlayStoreLink>Get it on Google Play</PlayStoreLink><Link href="/#play">Try a round</Link><Link href="/#modes">Ways to play</Link><Link href="/#full-gist">Full Gist</Link></div>
           <div className="footer-links"><strong>Help</strong><Link href="/support/">Support</Link><Link href="/privacy/">Privacy</Link><Link href="/rules/challenge/">Challenge rules</Link><Link href="/rules/weekly-league/">Weekly League rules</Link><a href="mailto:support@wetinbedis.com">Contact</a></div>
           <div className="footer-bottom"><span>© 2026 David Adekanbi</span><span>Made with gist, from Naija to everywhere.</span></div>
         </footer>
